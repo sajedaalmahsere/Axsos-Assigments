@@ -79,27 +79,27 @@ const Form = (props) => {
         <form onSubmit={ createUser }>
             <div>
                 <label>First Name: </label>
-                <input type="text" onChange={Firstname} />
+                <input type="text" value={firstname} onChange={Firstname} />
                 {firstnameError ? <p>{firstnameError}</p>: ""}
             </div>
             <div>
                 <label>Last Name: </label>
-                <input type="text" onChange={Lastname} />
+                <input type="text" value={lastname} onChange={Lastname} />
                 {lastnameError ? <p>{lastnameError}</p> : ""}
             </div>
             <div>
                 <label>Email Address: </label>
-                <input type="text" onChange={Email} />
+                <input type="text" value={email} onChange={Email} />
                 {emailError ? <p>{emailError}</p> : ""}
             </div>
             <div>
                 <label>Password: </label>
-                <input type="password" onChange={Password} />
+                <input type="password" value={password} onChange={Password} />
                 {passwordError ? <p>{passwordError}</p> : ""}
             </div>
             <div>
                 <label>Confirm Password: </label>
-                <input type="password" onChange={ ConfirmPassword} />
+                <input type="password" value={confirmpassword} onChange={ ConfirmPassword} />
                 {confirmpasswordError ? <p>{confirmpasswordError}</p> : ""}
             </div>
             <input type="submit" value="Create User" />
