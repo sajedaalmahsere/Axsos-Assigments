@@ -16,18 +16,29 @@ const Form = (props) => {
     const [confirmpassword, setConfirmPassword] = useState("");
     const [confirmpasswordError, setConfirmPasswordError] = useState("");
 
+    const[validateError, setValidateError] = useState("")
+
     const createUser = (e) => {
         // we must prevent the default refresh of the browser to keep our state from being reset
         e.preventDefault();
+        validate()
+            
+            // create a javascript object to hold all of the values
+            const newUser = { firstname, lastname,email,password,confirmpassword};
+            setFirstname("")
+            setLastname("")
+            setEmail("")
+            setPassword("")
+            setConfirmPassword("")
 
-        // create a javascript object to hold all of the values
-        const newUser = { firstname, lastname,email,password,confirmpassword};
-        setFirstname("")
-        setLastname("")
-        setEmail("")
-        setPassword("")
-        setConfirmPassword("")
     };
+    const validate =(e) => {
+        if (firstname === "" && lastname === "" && email === "" && password === "" && confirmpassword === ""){
+            setValidateError("The fields is empty")
+        }else{
+            setValidateError("")
+        }
+    }
 
     const Firstname = (e) =>{
         setFirstname(e.target.value);
@@ -102,7 +113,8 @@ const Form = (props) => {
                 <input type="password" value={confirmpassword} onChange={ ConfirmPassword} />
                 {confirmpasswordError ? <p>{confirmpasswordError}</p> : ""}
             </div>
-            <input type="submit" value="Create User" />
+            <input type="submit" value="Create User"/>
+            {validateError ? <p>{validateError}</p> : ""}
             
         </form>
         <h3>Your Data</h3>

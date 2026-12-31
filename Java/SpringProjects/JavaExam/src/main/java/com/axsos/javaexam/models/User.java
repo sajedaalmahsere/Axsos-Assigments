@@ -49,6 +49,8 @@ public class User {
 	
 	@OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
 	private List<Talk> talks;
+
+	
 	
 	
 	@Column(updatable = false)

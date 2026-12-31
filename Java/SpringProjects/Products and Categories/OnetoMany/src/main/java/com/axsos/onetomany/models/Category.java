@@ -84,3 +84,6 @@ public class Category {
 		this.products = products;
 	}
 }
+
+Category cat = new Category("name")
+
