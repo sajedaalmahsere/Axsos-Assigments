@@ -1,12 +1,11 @@
-
-import BoxForm from './components/BoxForm';
+import BoxGenerator from './components/BoxGenerator';
 
 
 function App() {
 
     return (
         <>
-            <BoxForm/>
+            <BoxGenerator/>
         </>
     );
 }
